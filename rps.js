@@ -10,8 +10,12 @@ let games = gamesLimit;
 let computerScore = 0;
 let humanScore = 0;
 
-myButton.addEventListener("click", playGame)
-
+// myButton.addEventListener("click", playGame)
+const rpsButtons = document.querySelectorAll(".rpsButton")
+// rpsButtons.forEach(node => console.log(`Buttons are...${node.className}`))
+rpsButtons.forEach(btn => {
+    btn.addEventListener('click', getHumansChoice)
+})
 
 function getComputerChoice() {
     const rndNum = Math.floor(Math.random() * 3) + 1
@@ -24,8 +28,8 @@ function getComputerChoice() {
     console.log(`Computer choice is: ${myListBox.value}`)
 }
 
-function getHumanChoice() {
-    return myListBox.value
+function getHumansChoice(event) {
+    playGame(event.currentTarget.id, getComputerChoice())
 }
 
 function whoWon(humanChoice, computerChoice) {
@@ -62,13 +66,13 @@ function resetRoundScores() {
 }
 
 
-function playGame() {
+function playGame(humanChoice, computerChoice) {
     // if new round games get rid of the prev outcome
-    if (games == gamesLimit) 
+    if (games == gamesLimit)
         roundMsg.textContent = "";
     games--;
-    const humanChoice = getHumanChoice()
-    const computerChoice = getComputerChoice()
+    // const humanChoice = getHumanChoice()
+    // const computerChoice = getComputerChoice()
     console.log(`Human: ${humanChoice}`)
     console.log(`Computer: ${computerChoice}`)
 
@@ -87,7 +91,6 @@ function playGame() {
         // prepare to the next 
         resetRoundScores();
     }
-
 }
 
 
